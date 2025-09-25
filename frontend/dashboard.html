@@ -72,7 +72,7 @@
     <h4 class="mb-4 fw-bold">Produits de première vente (2025)</h4>
     <svg id="chart" width="800" height="800" viewBox="0 0 400 400"></svg>
   </div>
-  <div class="card shadow-lg p-3 d-flex justify-content-center">
+  <div class="card shadow-lg p-3 d-flex justify-content-center gap-5">
     <h4 class="mb-4 fw-bold">Ventes et achats de cete semaine</h4>
     <div style="width: 800px; height: 400px;">
       <canvas id="myDiagram"></canvas>
@@ -162,7 +162,7 @@ sectors.forEach(([angle, r, color, name, quantity]) => {
 <div style="position: absolute; top: 1350px; left: 30px;" class="d-flex flex-row gap-3">
   <div class="card p-3 d-flex flex-column shadow-lg" style="width: 1000px;">
     <h1 class="fw-bold py-4 px-4" style="font-size: 22px;">Alerte stockée</h1>
-    <div class="d-flex flex-column px-5">
+    <div class="d-flex flex-column px-5 overflow-auto">
       <div class="d-flex flex-row gap-5">
         <h1 class="px-2" style="font-size: 19px;">CODE</h1>
         <h1 class="px-2" style="font-size: 19px;">PRODUIT</h1>
@@ -215,14 +215,120 @@ sectors.forEach(([angle, r, color, name, quantity]) => {
   <div class="card shadow-lg p-4" style="width: 700px;">
     <canvas id="donutChart"></canvas>
   </div>
-  <div class="d-flex flex-row" style="position: absolute; top: 750px;">
-    <div class="card p-4 d-flex flex-column shadow-lg">
+  <div class="d-flex flex-row gap-2" style="position: absolute; top: 750px;">
+    <div class="card p-4 d-flex flex-column shadow-lg px-5 gap-5">
       <h1 class="fw-bold" style="font-size: 25px;">Objectifs de vente</h1>
       <canvas id="spiralChart" width="400" height="400"></canvas>
     </div>
+    <div class="card p-4 d-flex flex-column justify-content-center gap-5 shadow-lg px-5">
+      <h1 class="fw-bold" style="font-size: 25px;">Paiement envoyé et reçu (5 derniers jours) </h1>
+      <canvas id="sineChart" width="400" height="400"></canvas>
+    </div>
+    <div class="border p-2 p-5 d-flex flex-column bg-white shadow-lg px-5 overflow-auto gap-3" style="width: 610px;">
+      <h1 class="fw-bold" style="font-size: 25px;">Factures récentes</h1>
+      <div class="d-flex flex-row justify-content-between">
+        <h1 class="" style="font-size: 19px;">REF. CODE</h1>
+        <h1 class="" style="font-size: 19px;">CLIENT</h1>
+        <h1 class="" style="font-size: 19px;">MONTANT</h1>
+        <h1 class="" style="font-size: 19px;">ÉTAT</h1>
+      </div>
+      <hr width="500px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">5 000f</p>
+        <p style="font-size: 16px; color: red;" class="d-flex fw-bold border border-danger p-2">Sommes dues</p>
+      </div>
+      <hr width="500px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">5 000f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border border-success p-2">Paché</p>
+      </div>
+      <hr width="500px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">5 000f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border border-success p-2">Paché</p>
+      </div>
+      <hr width="500px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">5 000f</p>
+        <p style="font-size: 16px; color: red;" class="d-flex fw-bold border border-danger p-2">Sommes dues</p>
+      </div>
+    </div>
+  </div>
+  <div class="card p-2 p-5 d-flex flex-column bg-white shadow-lg px-5 overflow-auto gap-3" style="position: absolute; top: 1450px; width: 1720px;">
+    <h1 class="fw-bold" style="font-size: 25px;">Ventes récentes</h1>
+      <div class="d-flex flex-row gap-5 justify-content-between">
+        <h1 class="" style="font-size: 19px;">RÉFÉRENCE</h1>
+        <h1 class="" style="font-size: 19px;">CLIENT</h1>
+        <h1 class="" style="font-size: 19px;">ÉTAT ÉTAT</h1>
+        <h1 class="" style="font-size: 19px;">GRAND TOTAL</h1>
+        <h1 class="" style="font-size: 19px;">PAID</h1>
+        <h1 class="" style="font-size: 19px;">DUE</h1>
+        <h1 class="" style="font-size: 19px;">ÉTAT DE PAIEMENT</h1>
+      </div>
+      <hr width="1700px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Achevé</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">0f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Paid</p>
+      </div>
+      <hr width="1700px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: red;" class="d-flex fw-bold border p-2">Achevé</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">15 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">5 000f</p>
+        <p style="font-size: 16px; color: red;" class="d-flex fw-bold border p-2">Due</p>
+      </div>
+      <hr width="1700px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Achevé</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">0f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Paid</p>
+      </div>
+      <hr width="1700px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Achevé</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">0f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Paid</p>
+      </div>
+      <hr width="1700px"/>
+      <div class="d-flex flex-row justify-content-between">
+        <a href="#" style="cursor: pointer;"><p style="font-size: 16px; color: blue;" class="fw-bold">87305876</p></a>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">Yann Wakam</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Achevé</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">25 000f</p>
+        <p style="font-size: 16px; color: gray;" class="fw-bold">0f</p>
+        <p style="font-size: 16px; color: green;" class="d-flex fw-bold border p-2">Paid</p>
+      </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="./component/diagram1.js"></script>
 </div>
+<footer class="border p-4 bg-primary" style="position: absolute; top: 3680px; width: 1800px;">
+  <img src="./public/logo.png" alt="logo">
+</footer>
 </body>
 </html>

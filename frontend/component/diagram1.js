@@ -97,3 +97,60 @@ drawArc(200, 200, 70, 2 * Math.PI / 5, 2 * Math.PI/1.5, "#e0e0e0")
 
 drawArc(200, 200, 130, 0, 2 * Math.PI, "#1E3A8A");     // bleu
 drawArc(200, 200, 130, 2 * Math.PI / 5, 2*Math.PI/1.5, "#e0e0e0"); // gris
+
+const labels = [];
+  const sineData = [];
+  const cosineData = [];
+
+  for (let x = 0; x <= 360; x += 10) {
+    labels.push(x);
+    sineData.push(Math.sin(x * Math.PI / 180)); // sin(x)
+    cosineData.push(Math.cos(x * Math.PI / 180)); // cos(x)
+  }
+
+  const ctx3 = document.getElementById("sineChart").getContext("2d");
+  new Chart(ctx3, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: "Payement envoye",
+          data: sineData,
+          borderColor: "#0d6efd",
+          borderWidth: 2,
+          fill: false
+        },
+        {
+          label: "payement envoye par session",
+          data: cosineData,
+          borderColor: "#dc3545",
+          borderWidth: 2,
+          borderDash: [6, 6], // pointillé
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: "bottom"
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Angle (°)"
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: "Valeur"
+          }
+        }
+      }
+    }
+  });
