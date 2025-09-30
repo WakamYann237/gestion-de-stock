@@ -1,3 +1,77 @@
+<?php
+
+try {
+    $database = new PDO('mysql:host=127.0.0.1;dbname=gestion_de_stock', 'root', '');
+    $database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (Exception $e) {
+    die('Erreur de connexion : ' . $e->getMessage());
+}
+
+$message = '';
+if (isset($_POST['envoyer'])) {
+
+    $nom         = $_POST['name'];
+    $categorie   = $_POST['categorie'];
+    $code        = $_POST['code'];
+    $prix        = $_POST['prix'];
+    $vente       = $_POST['vente'];
+    $quantite    = $_POST['quantite'];
+    $impot       = $_POST['impot'];
+    $emplacement = $_POST['emplacement'];
+    $fournisseur = $_POST['fournisseur'];
+    $cout        = $_POST['cout'];
+    $unite       = $_POST['unite'];
+    $achat       = $_POST['achat'];
+    $alerte      = $_POST['alerte'];
+    $type        = $_POST['type'];
+    $note        = $_POST['note'];
+
+    // Gestion de l'upload d'image
+    $imagePath = null;
+    if (!empty($_FILES["fileInput"]["name"])) {
+        $targetDir = "uploads/";
+        if (!is_dir($targetDir)) {
+            mkdir($targetDir, 0777, true);
+        }
+        $imagePath = $targetDir . basename($_FILES["fileInput"]["name"]);
+        move_uploaded_file($_FILES["fileInput"]["tmp_name"], $imagePath);
+    }
+
+    $sql = "INSERT INTO produits 
+        (nom, categorie_id, code_barres_symbologie, prix, groupe_ventes_id, quantite, impot_id, emplacement_id, fournisseur_id, cout, unite_produit,unite_achat, alerte_stock, type_impot, image, description) 
+        VALUES ( :nom, :categorie, :code, :prix, :vente, :quantite, :impot, :emplacement, :fournisseur, :cout, :unite, :achat, :alerte, :type, :image, :note)";
+
+    $stmt = $database->prepare($sql);
+
+    $stmt->bindParam(':nom', $nom);
+    $stmt->bindParam(':categorie', $categorie);
+    $stmt->bindParam(':code', $code);
+    $stmt->bindParam(':prix', $prix);
+    $stmt->bindParam(':vente', $vente);
+    $stmt->bindParam(':quantite', $quantite);
+    $stmt->bindParam(':impot', $impot);
+    $stmt->bindParam(':emplacement', $emplacement);
+    $stmt->bindParam(':fournisseur', $fournisseur);
+    $stmt->bindParam(':cout', $cout);
+    $stmt->bindParam(':unite', $unite);
+    $stmt->bindParam(':achat', $achat);
+    $stmt->bindParam(':alerte', $alerte);
+    $stmt->bindParam(':type', $type);
+    $stmt->bindParam(':image', $imagePath);
+    $stmt->bindParam(':note', $note);
+    
+    try {
+        $stmt->execute();
+        $message = '<div class="alert alert-success text-center fw-bold">✅ Produit enregistré avec succès !</div>';
+    } catch (Exception $e) {
+        $message = '<div class="alert alert-danger text-center fw-bold">❌ Erreur : ' . $e->getMessage() . '</div>';
+    }
+
+    
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -49,16 +123,16 @@
         <div class="d-flex gap-5 flex-column">
         <div>
             <label for="name" class="fw-bold">Nom du produit</label>
-            <input type="text" id="name" class="form-control" required placeholder="Inscrire le nom du produit" style="width: 450px; height: 50px;">
+            <input type="text" id="name" name="name" class="form-control" required placeholder="Inscrire le nom du produit" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="categorie" class="fw-bold">Catégorie</label>
             <select class="form-select" id="categorie" required name="categorie" style="width: 450px; height: 50px;">
                 <option value="Choisi la categorie">Choisi la categorie</option>
-                <option value="electronique" id="electronique">Électronique</option>
-                <option value="alimentaire" id="alimentaire">Alimentaire</option>
-                <option value="textile" id="textile">Textile</option>
-                <option value="bureau" id="bureau">Bureau</option>
+                <option value="1" >Électronique</option>
+                <option value="2">Alimentaire</option>
+                <option value="3" >Textile</option>
+                <option value="4">Bureau</option>
             </select>
         </div>
         <div>
@@ -74,45 +148,45 @@
         </div>
         <div>
             <label for="prix" class="fw-bold">Prix du produit</label>
-            <input type="text" id="prix" class="form-control" required placeholder="Inscrire le prix du produit" style="width: 450px; height: 50px;">
+            <input type="number" id="prix" name="prix" class="form-control" required placeholder="Inscrire le prix du produit" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="vente" class="fw-bold">Groupe des ventes</label>
-            <input type="text" id="vente" class="form-control" required placeholder="Choisi le Groupe des ventes" style="width: 450px; height: 50px;">
+            <input type="number" id="vente" name="vente" class="form-control" required placeholder="Choisi le Groupe des ventes" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="quantite" class="fw-bold">Quantité de produit</label>
-            <input type="text" id="quantite" class="form-control" required placeholder="01" style="width: 450px; height: 50px;">
+            <input type="number" id="quantite" name="quantite" class="form-control" required placeholder="01" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="impot" class="fw-bold">Impôt de l'ordre</label>
-            <input type="text" id="impot" class="form-control" required placeholder="%" style="width: 430px; height: 50px;">
+            <input type="number" id="impot" name="impot" class="form-control" required placeholder="%" style="width: 450px; height: 50px;">
         </div>
     </div>
     <div class="d-flex gap-5 flex-column">
         <div>
             <label for="emplacement" class="fw-bold">Emplacement</label>
-            <input type="text" id="emplacement" class="form-control" required placeholder="Inscrire l'emplacement du produit dans l'Entrepôt" style="width: 450px; height: 50px;">
+            <input type="number" id="emplacement" name="emplacement" class="form-control" required placeholder="Inscrire l'emplacement du produit dans l'Entrepôt" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="fournisseur" class="fw-bold">Fournisseur</label>
-            <input type="text" id="fournisseur" class="form-control" required placeholder="Inscrire l'identifiant du fournisseur du produit" style="width: 450px; height: 50px;">
+            <input type="number" id="fournisseur" name="fournisseur" class="form-control" required placeholder="Inscrire l'identifiant du fournisseur du produit" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="cout" class="fw-bold">Coût du produit</label>
-            <input type="text" id="cout" class="form-control" required placeholder="Inscrire le Coût du produit" style="width: 450px; height: 50px;">
+            <input type="number" id="cout" name="cout" class="form-control" required placeholder="Inscrire le Coût du produit" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="unite" class="fw-bold">Unité de produits</label>
-            <input type="text" id="unite" class="form-control" required placeholder="Inscrire l'Unité du produit" style="width: 450px; height: 50px;">
+            <input type="text" id="unite" name="unite" class="form-control" required placeholder="Inscrire l'Unité du produit" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="achat" class="fw-bold">Unité d'achat</label>
-            <input type="text" id="achat" class="form-control" required placeholder="Inscrire l'Unité d'achat" style="width: 450px; height: 50px;">
+            <input type="text" id="achat" name="achat" class="form-control" required placeholder="Inscrire l'Unité d'achat" style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="alerte" class="fw-bold">Alerte stockée</label>
-            <input type="text" id="alerte" class="form-control" placeholder="0" required style="width: 450px; height: 50px;">
+            <input type="number" id="alerte" name="alerte" class="form-control" placeholder="0" required style="width: 450px; height: 50px;">
         </div>
         <div>
             <label for="type" class="fw-bold">Type d'impôt</label>
@@ -152,13 +226,13 @@
 </style>
 <div class="d-flex flex-column gap-5 py-3">
     <div>
-        <h1 class="fw-bold" style="font-size: 18px;">Telecharger votre photo de profile</h1>
+        <h1 class="fw-bold" style="font-size: 18px;">Telecharger l'image du produit</h1>
     <div class="upload-zone border p-4 bg-white" style="width: 600px; height: 300px;" onclick="document.getElementById('fileInput').click();">
   <div style="border: 2px dashed gray; padding: 55px;">
     <i class="bi bi-file-earmark-arrow-up"></i>
   <p>Faites glisser et déposer vos fichiers ici<br>
      ou <span style="color:#0d6efd; font-weight:bold;">sélectionnez</span></p>
-  <input type="file" id="fileInput" multiple accept=".jpg, .jpeg, .png">
+  <input type="file" id="fileInput" name="fileInput" multiple accept=".jpg, .jpeg, .png">
   </div>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
@@ -169,7 +243,7 @@
 </div>
 </div>
 </div>
-<button type="submit" class="btn btn-outline-primary fw-bold m-2 shadow-lg" style="width: 290px; height: 80px;">Soumettre des produits</button>
+<button type="submit" class="btn btn-outline-primary fw-bold m-2 shadow-lg" style="width: 290px; height: 80px;" name="envoyer" id="envoyer">Soumettre des produits</button>
 </form>  
 </div>
 <footer class="border p-4 bg-primary" style="position: absolute; top: 1280px; width: 1800px;">
